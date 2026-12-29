@@ -4,12 +4,11 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.cloudbackend.member.dto.CreateMemberRequest;
 import org.example.cloudbackend.member.dto.CreateMemberResponse;
+import org.example.cloudbackend.member.dto.GetMemberResponse;
 import org.example.cloudbackend.member.service.MemberService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -20,5 +19,11 @@ public class MemberController {
     public ResponseEntity<CreateMemberResponse> createMember(@Valid @RequestBody CreateMemberRequest request){
         CreateMemberResponse response = memberService.createMember(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @GetMapping("/api/members/{id}")
+    public ResponseEntity<GetMemberResponse> getMember(@PathVariable Long id){
+        GetMemberResponse response = memberService.getOneMember(id);
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 }
