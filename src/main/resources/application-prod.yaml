@@ -1,4 +1,7 @@
 spring:
+  config:
+    import: "aws-parameterstore:/config/cloud-backend/"
+
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -12,3 +15,7 @@ spring:
 logging:
   level:
     org.example.cloudbackend: INFO
+
+info:
+  app:
+    team-name: ${team-name}
